@@ -12,16 +12,38 @@
 
 根目录下的散装 PDF 是待读队列。开始读哪篇，再给它建文件夹。
 
+复现分 A（跑通）、B（重写）、C（对齐论文指标）三档，定义见根目录 `ROADMAP.md`。自己重写的代码放在 `code-learning/playground/notebooks/`，这里只放论文、来源记录和笔记。
+
 ## 已建文件夹
 
-| 论文 | 官方代码 | 状态 |
-|---|---|---|
-| Foundation4D | 未公开 | 已出精读报告（2026-11-26，尚未存档到 notes/） |
-| VGGT | facebookresearch/vggt | 未读 |
-| TRELLIS | microsoft/TRELLIS | 未读 |
-| TRELLIS.2 | microsoft/TRELLIS.2 | 未读 |
+| 论文 | 官方代码 | 计划档位 | 状态 |
+|---|---|---|---|
+| Foundation4D | 未公开 | 只精读 | 已出精读报告（2026-11-26，尚未存档到 notes/） |
+| VGGT | facebookresearch/vggt | A | 未读 |
+| TRELLIS | microsoft/TRELLIS | A | 未读 |
+| TRELLIS.2 | microsoft/TRELLIS.2 | A | 未读 |
+
+## 要自己重写的经典论文
+
+这些是各阶段固定的复现对象，PDF 还没下载。开始复现哪篇，再下载并建文件夹。
+
+| 阶段 | 论文 | 计划档位 | 状态 |
+|---|---|---|---|
+| 1 | LeNet-5：Gradient-Based Learning Applied to Document Recognition（1998） | B | 未开始 |
+| 1 | ResNet：Deep Residual Learning for Image Recognition（2015） | B，再到 C | 未开始 |
+| 2 | Transformer：Attention Is All You Need（2017） | B | 未开始 |
+| 2 | ViT：An Image is Worth 16x16 Words（2020） | B | 未开始 |
+| 3 | VAE：Auto-Encoding Variational Bayes（2013） | B | 未开始 |
+| 3 | DDPM：Denoising Diffusion Probabilistic Models（2020） | B，C 可选 | 未开始 |
+| 3 | Flow Matching for Generative Modeling（2022） | B | 未开始 |
+| 3 | Classifier-Free Diffusion Guidance（2022） | B | 未开始 |
+| 3 | DiT：Scalable Diffusion Models with Transformers（2023） | B | 未开始 |
+| 4 | NeRF：Representing Scenes as Neural Radiance Fields for View Synthesis（2020） | B，再到 C | 未开始 |
+| 4 | 3DGS：3D Gaussian Splatting for Real-Time Radiance Field Rendering（2023） | A | 未开始 |
 
 ## 待读队列（PDF 文件名）
+
+队列会不断加入新论文，以本目录下实际存在的 PDF 为准。下面的列表是 2026-11-27 的记录（43 篇），因为 PDF 不进 Git，它用来在换设备时知道有哪些论文；周回顾时同步一次。每个阶段的目标工作在阶段开始时从当时的队列里选，没有固定顺序。
 
 - A Unified Framework for Image-to-3D Part Generation via Variable Granularity
 - ARTICUTABLE- GENERATING INSTANCE-LEVEL INTERACTIVE RIGID-ARTICULATED 3D TABLETOP SCENES FROM A SINGLE IMAGE

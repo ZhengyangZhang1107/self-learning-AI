@@ -1,8 +1,10 @@
 # code-learning 代码知识
 
-笔记用 `_templates/code-note.md`。动手实验统一放在 `playground/`，规则见 `playground/README.md`。
+笔记用 `_templates/code-note.md`。动手实验和论文复现统一放在 `playground/`，规则见 `playground/README.md`。
+每类先学主资源。资源只列名称，自己查找；英文原版优先，搭配中文翻译。
 
 ## 00-python
+主资源：Python 官方 Tutorial；NumPy 官方文档的《NumPy: the absolute basics for beginners》
 - [ ] 变量、数据类型、控制流、函数
 - [ ] 列表、字典、集合、推导式
 - [ ] 类与对象
@@ -11,6 +13,7 @@
 - [ ] Matplotlib 画图
 
 ## 01-pytorch
+主资源：PyTorch 官方 Tutorials；《Dive into Deep Learning》的 PyTorch 版代码
 - [ ] 张量与形状操作（reshape、permute、广播）
 - [ ] 自动求导
 - [ ] nn.Module 与参数
@@ -20,6 +23,7 @@
 - [ ] einsum 与 einops（读论文代码时常见）
 
 ## 02-algorithms
+主资源：《Hello 算法》（中英双语）
 - [ ] 时间与空间复杂度
 - [ ] 数组、链表、栈、队列、哈希表
 - [ ] 排序与二分查找
@@ -28,6 +32,7 @@
 - [ ] 匈牙利算法（Foundation4D 的检测匹配与跟踪）
 
 ## 03-tools
+主资源：MIT《The Missing Semester of Your CS Education》
 - [ ] 命令行基本操作
 - [ ] Git：clone、commit、branch、log
 - [ ] Python 环境管理（venv 或 conda）
@@ -35,6 +40,7 @@
 - [ ] 读一个陌生仓库的方法：README → 入口脚本 → 配置 → 模型
 
 ## 04-cpp（阶段 5 开始，之前只在遇到时查）
+主资源：learncpp.com
 - [ ] 基本语法、类型、函数、类
 - [ ] 指针、引用、内存管理（栈与堆）
 - [ ] 头文件与源文件、编译和链接的流程
@@ -44,6 +50,7 @@
 - 触发点：TRELLIS.2 的 `o-voxel/src`，3DGS 的光栅化器源码
 
 ## 05-cuda（阶段 5，需要 NVIDIA 显卡）
+主资源：Stanford CS149《Parallel Computing》；NVIDIA 官方 CUDA 入门教程
 - [ ] GPU 编程模型：线程、块、网格
 - [ ] 写第一个核函数（kernel）：向量加法
 - [ ] 主机内存与显存之间的数据传输

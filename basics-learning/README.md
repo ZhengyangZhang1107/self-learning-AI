@@ -2,6 +2,8 @@
 
 这部分按需学习，不必系统通读。遇到下面的问题时再来补对应内容。
 
+主资源：CMU 15-213，教材《Computer Systems: A Programmer's Perspective》（中文版《深入理解计算机系统》），按下面的问题挑章节读；工具和网络部分看 MIT《The Missing Semester》。找替代资源时查《CS 自学指南》。
+
 ## 00-computer-architecture 计算机组成
 - [ ] 二进制与浮点数（为什么训练会出现 NaN，半精度与单精度的区别）
 - [ ] CPU、内存、硬盘各自做什么
