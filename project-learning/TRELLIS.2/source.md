@@ -7,7 +7,7 @@
 - 本地目录：`TRELLIS.2/`（不进 Git）
 - 当前提交：75fbf0183001ed9876c8dbb35de6b68552ee08bd（2026-06-05）
 - 克隆方式：部分克隆（`--filter=blob:none`）
-- 子模块：`o-voxel/third_party/eigen` 尚未拉取（托管在 GitLab，只在编译 o-voxel 时需要）
+- 子模块：`o-voxel/third_party/eigen` 已拉取，提交 21e4582d1739107337a03460c81412981130373e（托管在 GitLab，只在编译 o-voxel 时需要）
 
 换设备后恢复：
 
