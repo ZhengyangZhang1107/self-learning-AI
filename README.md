@@ -10,6 +10,7 @@
 self-learning/
 ├── README.md              本文件：结构、规则、提交流程
 ├── ROADMAP.md             学习总纲：目标、阶段计划、每周节奏、进度与调整记录
+├── CLAUDE.md              给 Claude 的工作约定（Claude Code 启动时自动读取）
 ├── inbox/                 零散问题、链接、截图，每周清理一次
 ├── _templates/            笔记模板
 ├── project-learning/      论文 + 官方代码（自上而下）
