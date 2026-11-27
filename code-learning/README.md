@@ -1,0 +1,54 @@
+# code-learning 代码知识
+
+笔记用 `_templates/code-note.md`。动手实验统一放在 `playground/`，规则见 `playground/README.md`。
+
+## 00-python
+- [ ] 变量、数据类型、控制流、函数
+- [ ] 列表、字典、集合、推导式
+- [ ] 类与对象
+- [ ] 模块与包、import 机制
+- [ ] NumPy：数组、形状、广播、索引
+- [ ] Matplotlib 画图
+
+## 01-pytorch
+- [ ] 张量与形状操作（reshape、permute、广播）
+- [ ] 自动求导
+- [ ] nn.Module 与参数
+- [ ] Dataset 与 DataLoader
+- [ ] 训练循环：前向、损失、反向、更新
+- [ ] 保存与加载模型、设备（CPU、GPU）
+- [ ] einsum 与 einops（读论文代码时常见）
+
+## 02-algorithms
+- [ ] 时间与空间复杂度
+- [ ] 数组、链表、栈、队列、哈希表
+- [ ] 排序与二分查找
+- [ ] 树与图、深度优先与广度优先搜索
+- [ ] 动态规划入门
+- [ ] 匈牙利算法（Foundation4D 的检测匹配与跟踪）
+
+## 03-tools
+- [ ] 命令行基本操作
+- [ ] Git：clone、commit、branch、log
+- [ ] Python 环境管理（venv 或 conda）
+- [ ] Jupyter 的使用
+- [ ] 读一个陌生仓库的方法：README → 入口脚本 → 配置 → 模型
+
+## 04-cpp（阶段 5 开始，之前只在遇到时查）
+- [ ] 基本语法、类型、函数、类
+- [ ] 指针、引用、内存管理（栈与堆）
+- [ ] 头文件与源文件、编译和链接的流程
+- [ ] 模板与标准库容器（vector、map）
+- [ ] CMake 基本用法
+- [ ] 和 Python 的绑定（pybind11、PyTorch C++ 扩展）
+- 触发点：TRELLIS.2 的 `o-voxel/src`，3DGS 的光栅化器源码
+
+## 05-cuda（阶段 5，需要 NVIDIA 显卡）
+- [ ] GPU 编程模型：线程、块、网格
+- [ ] 写第一个核函数（kernel）：向量加法
+- [ ] 主机内存与显存之间的数据传输
+- [ ] 并行模式：逐元素映射、归约、前缀和
+- [ ] 给 PyTorch 写自定义 CUDA 算子（前向与反向）
+- [ ] 读懂 3DGS 的可微光栅化器
+- 触发点：Foundation4D 第 4.3 节的自定义 CUDA 核函数，TRELLIS 安装时编译的扩展
+- 概念部分（GPU 为什么快、并行思想）写在 `basics-learning/02-parallel-and-gpu`

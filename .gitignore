@@ -15,3 +15,15 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# 论文 PDF 和官方代码不进 Git，来源记录在各论文文件夹的 source.md
+project-learning/**/*.pdf
+project-learning/*/*/
+!project-learning/*/notes/
+
+# 实验数据和模型权重
+code-learning/playground/data/*
+!code-learning/playground/data/.gitkeep
+*.pt
+*.ckpt
+*.safetensors
