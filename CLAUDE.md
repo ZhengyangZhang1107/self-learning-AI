@@ -16,7 +16,11 @@
 |---|---|---|
 | 概念笔记（数学、网络结构、生成模型、3D 视觉） | `theory-learning/<分类>/` | `_templates/concept-note.md` |
 | 语法、框架、算法、工具、C++、CUDA 笔记 | `code-learning/<分类>/` | `_templates/code-note.md` |
-| 动手实验 | `code-learning/playground/notebooks/` | 见 `code-learning/playground/README.md` |
+| 动手实验和复现的 notebook | `code-learning/playground/notebooks/` | 见 `code-learning/playground/README.md` |
+| 自己实现的可复用代码 | `code-learning/playground/src/<项目名>/`，通用部分放 `src/common/` | 同上 |
+| 图、训练曲线、结果数字、权重 | `code-learning/playground/outputs/<notebook 名>/` | 同上；权重不进 Git |
+| 复现记录 | `project-learning/<论文名>/notes/` | `_templates/repro-record.md` |
+| 每日日志 | `logs/YYYY-MM/YYYY-MM-DD.md` | `_templates/daily-log.md` |
 | 计算机基础笔记 | `basics-learning/<分类>/` | `_templates/concept-note.md` |
 | AI 系统与工程笔记 | `infra-learning/<分类>/` | `_templates/concept-note.md` |
 | 论文精读 | `project-learning/<论文名>/notes/` | 见下面"论文精读" |
@@ -36,6 +40,7 @@
 
 - 复现分 A（跑通）、B（重写）、C（对齐论文指标）三档，定义和规则见 `ROADMAP.md`。先完成 A 或 B 档并验收，再做 C 档；C 档限时一周，到期没对齐就记下差距继续走，结果填进 `ROADMAP.md` 的"C 档对齐记录"表。
 - 复现的 notebook 放在 `code-learning/playground/notebooks/`；被复现的论文在 `project-learning/` 下建文件夹，规则同论文精读。
+- 每篇复现在 `project-learning/<论文名>/notes/` 里写一份复现记录，链接到对应的 notebook、`src/` 代码和 `outputs/` 文件夹。结果数字只写实际跑出来的。
 - 讲基础知识前，先指出对应的公开资源（英文原版优先，搭配中文翻译），只给名称或链接，由使用者自己查找下载。没有核实过的链接不要给，只给名称。
 - 写进计划的论文指标要对照原文核实，并注明出自哪张表。
 - 阶段 3 过半时提醒使用者准备云端 NVIDIA 显卡，给出需要的显存和预计用时。
@@ -62,9 +67,10 @@
 ## 收尾
 
 1. 运行 `git status`，向使用者说明改了什么。
-2. `git add -A`，提交。提交信息沿用仓库现有风格：`add:`、`docs:`、`refactor:`、`chore:` 加一句中文说明。直接提交在 `main`。
-3. `git push`。推送失败时说明原因，不要跳过。
-4. 阶段有推进或计划有调整时，更新 `ROADMAP.md` 的当前进度和调整记录表。
+2. 写当天的日志 `logs/YYYY-MM/YYYY-MM-DD.md`（当天已有就追加）。Claude 根据实际改动起草"今天做了什么""产出的文件""明天从哪开始"；"卡在哪"和"学到什么"留给使用者自己写，不替他编。
+3. `git add -A`，提交。提交信息沿用仓库现有风格：`add:`、`docs:`、`refactor:`、`chore:` 加一句中文说明。直接提交在 `main`。
+4. `git push`。推送失败时说明原因，不要跳过。
+5. 阶段有推进或计划有调整时，更新 `ROADMAP.md` 的当前进度和调整记录表。
 
 ## 不进 Git 的内容
 

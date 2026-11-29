@@ -12,8 +12,9 @@ self-learning/
 ├── ROADMAP.md             学习总纲：目标、复现阶梯、各阶段主资源、进度与调整记录
 ├── EXECUTION.md           计划执行文档：每个阶段按单元写明学什么、看什么资源、做什么实践
 ├── CLAUDE.md              给 Claude 的工作约定（Claude Code 启动时自动读取）
+├── logs/                  每日学习日志，按月分文件夹，一天一个文件
 ├── inbox/                 零散问题、链接、截图，每周清理一次
-├── _templates/            笔记模板
+├── _templates/            模板：概念笔记、代码笔记、每日日志、复现记录
 ├── project-learning/      论文 + 官方代码（自上而下）
 ├── theory-learning/       理论知识（数学、网络结构、生成模型、3D 视觉）
 ├── code-learning/         代码知识（Python、PyTorch、算法、工具、C++、CUDA）+ playground 动手实验
@@ -30,19 +31,39 @@ self-learning/
 2. **基础知识先用公开资源。** 每个阶段和每个大类都指定了主资源（见 ROADMAP.md 和各大类 README.md），先学它，不自己从头写教材式笔记。
 3. **一个概念只写一处，笔记只写三样。** 复现时卡住才建笔记（模板见 `_templates/concept-note.md`），只写：卡住的地方、自己的数值例子、它在所复现论文里的作用。论文笔记只写"这篇论文怎么用它"，并指向那篇概念笔记。
 4. **每个概念配一次动手。** 在 `code-learning/playground/notebooks/` 里做一个最小实验，并在笔记里写上 notebook 的文件名。
-5. **每次学习结束都提交并推送。** 流程见第四节。
+5. **每次学习结束都写日志、提交并推送。** 日志模板见 `_templates/daily-log.md`，提交流程见第五节。
 
-## 三、单次学习闭环
+## 三、产出放哪，以后怎么查
+
+| 产出 | 位置 | 进 Git |
+|---|---|---|
+| 概念笔记 | `theory-learning/<分类>/`、`basics-learning/<分类>/`、`infra-learning/<分类>/` | 是 |
+| 代码类笔记 | `code-learning/<分类>/` | 是 |
+| 论文精读笔记、复现记录 | `project-learning/<论文名>/notes/` | 是 |
+| 实验和复现的 notebook | `code-learning/playground/notebooks/` | 是 |
+| 自己实现的可复用代码 | `code-learning/playground/src/<项目名>/`，通用部分放 `src/common/` | 是 |
+| 图、训练曲线、结果数字 | `code-learning/playground/outputs/<notebook 名>/` | 是 |
+| 模型权重、数据集 | 同上的 `outputs/` 和 `playground/data/` | 否 |
+| 每日日志 | `logs/YYYY-MM/YYYY-MM-DD.md` | 是 |
+
+查阅入口：
+
+- 某一天做了什么：`logs/`。
+- 某篇论文读得怎样、复现得怎样：`project-learning/<论文名>/`，其中的复现记录链接到对应的 notebook、代码和产出。
+- 某个概念：四个学习大类，各自的 `README.md` 是清单。
+- 整体进度：`EXECUTION.md` 的勾选框，`ROADMAP.md` 的当前进度和 C 档对齐记录。
+
+## 四、单次学习闭环
 
 ```text
 读要复现的论文 → 在 notebook 里动手重写（playground）
       → 卡在某个概念 → 学对应的主资源 → 写下卡点和数值例子（theory-learning 等）
       → 回到 notebook 继续，直到跑出结果
       → 不看代码讲一遍每一步（验收）
-      → 勾掉待学清单里的对应项 → 提交并推送
+      → 勾掉待学清单里的对应项 → 写当天的日志 → 提交并推送
 ```
 
-## 四、日常提交流程
+## 五、日常提交流程
 
 ```
 cd ~/self-learning
@@ -54,15 +75,15 @@ git commit -m "add: 手撕 multi-head attention"
 git push
 ```
 
-## 五、哪些内容不进 Git
+## 六、哪些内容不进 Git
 
 - **论文 PDF 和官方代码仓库**：体积大，也不是自己的内容。每个论文文件夹里的 `source.md` 记录了论文链接、官方仓库地址和提交号，换设备后按它重新下载。
-- **实验数据和模型权重**：`code-learning/playground/data/` 和 `.pt`、`.ckpt`、`.safetensors` 文件。
+- **实验数据和模型权重**：`code-learning/playground/data/` 和 `.pt`、`.pth`、`.ckpt`、`.safetensors` 文件。
 - **环境和缓存**：`.venv`、`__pycache__`、`.DS_Store`。
 
 规则写在 `.gitignore` 里。
 
-## 六、旧资料的位置
+## 七、旧资料的位置
 
 2026-11-27 重组前的课程资料作为参考保留，不算已完成的进度：
 

@@ -6,13 +6,13 @@
 论文名/
 ├── 论文.pdf        不进 Git
 ├── source.md       论文链接、官方仓库地址、当前提交号（进 Git）
-├── notes/          精读报告和笔记（进 Git，开始读时再建）
+├── notes/          精读报告、笔记和复现记录（进 Git，开始读时再建）
 └── 官方仓库/       不进 Git，按 source.md 恢复
 ```
 
 根目录下的散装 PDF 是待读队列。开始读哪篇，再给它建文件夹。
 
-复现分 A（跑通）、B（重写）、C（对齐论文指标）三档，定义见根目录 `ROADMAP.md`。自己重写的代码放在 `code-learning/playground/notebooks/`，这里只放论文、来源记录和笔记。
+复现分 A（跑通）、B（重写）、C（对齐论文指标）三档，定义见根目录 `ROADMAP.md`。自己重写的代码放在 `code-learning/playground/`，这里只放论文、来源记录和笔记。每篇复现在 `notes/` 里写一份复现记录（模板 `_templates/repro-record.md`），链接到对应的 notebook、代码和产出，这个文件夹就是这篇工作的总入口。
 
 ## 已建文件夹
 

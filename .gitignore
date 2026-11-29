@@ -25,5 +25,6 @@ project-learning/*/*/
 code-learning/playground/data/*
 !code-learning/playground/data/.gitkeep
 *.pt
+*.pth
 *.ckpt
 *.safetensors
