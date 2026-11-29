@@ -80,6 +80,8 @@
 
 - [ ] 完成
 
+单元文档：[units/s0/0.3-numpy-and-matplotlib.md](units/s0/0.3-numpy-and-matplotlib.md)
+
 **要学的**：数组和形状（shape）、`reshape`、索引与切片、沿某个轴求和或求平均（`axis` 参数）、广播（形状不同的数组怎样自动对齐后运算）、矩阵乘法 `@`；用 Matplotlib 画折线图和散点图。
 
 **资源**：《NumPy: the absolute basics for beginners》。
