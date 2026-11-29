@@ -2,7 +2,7 @@
 **日拱一卒，功不唐捐**
 
 以复现经典论文和优秀项目为主线，在复现中学习人工智能、深度学习、算法和计算机基础。
-学习目标、复现阶梯和进度见 [ROADMAP.md](ROADMAP.md)。
+学习目标、复现阶梯和进度见 [ROADMAP.md](ROADMAP.md)，每个阶段具体怎么做见 [EXECUTION.md](EXECUTION.md)。
 
 ## 一、结构
 
@@ -10,6 +10,7 @@
 self-learning/
 ├── README.md              本文件：结构、规则、提交流程
 ├── ROADMAP.md             学习总纲：目标、复现阶梯、各阶段主资源、进度与调整记录
+├── EXECUTION.md           计划执行文档：每个阶段按单元写明学什么、看什么资源、做什么实践
 ├── CLAUDE.md              给 Claude 的工作约定（Claude Code 启动时自动读取）
 ├── inbox/                 零散问题、链接、截图，每周清理一次
 ├── _templates/            笔记模板
