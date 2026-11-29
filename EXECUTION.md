@@ -40,7 +40,7 @@
 
 ### 单元 0.1 工具与环境（参考 1 天）
 
-- [ ] 完成
+- [x] 完成
 
 单元文档：[units/s0/0.1-tools-and-env.md](units/s0/0.1-tools-and-env.md)
 
@@ -59,7 +59,7 @@
 
 ### 单元 0.2 Python 基础（参考 2–3 天）
 
-- [ ] 完成
+- [x] 完成
 
 单元文档：[units/s0/0.2-python-basics.md](units/s0/0.2-python-basics.md)
 
