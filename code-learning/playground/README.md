@@ -27,7 +27,11 @@ pip install jupyterlab numpy matplotlib torch torchvision
 
 1. 编辑器里装好 Python 和 Jupyter 两个扩展（只需一次）。
 2. 在 `notebooks/` 下新建 `.ipynb` 文件并打开。
-3. 点右上角的 Select Kernel（选择内核），选 `code-learning/playground/.venv` 里的 Python。列表里没有时，选"输入解释器路径"，填 `code-learning/playground/.venv/bin/python`。
+3. 点右上角的 Select Kernel（选择内核）→ Jupyter Kernel → `self-learning (.venv)`。这个名字是用下面的命令登记的，换电脑或重建环境后要重新运行一次：
+
+   ```bash
+   .venv/bin/python -m ipykernel install --user --name self-learning --display-name "self-learning (.venv)"
+   ```
 4. 保存前点工具栏的 Restart（重启内核），再点 Run All（全部运行）。
 
 想用浏览器界面时，也可以在激活环境后运行 `jupyter lab`，两种方式写出的文件相同。
