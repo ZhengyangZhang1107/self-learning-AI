@@ -11,6 +11,7 @@ self-learning/
 ├── README.md              本文件：结构、规则、提交流程
 ├── ROADMAP.md             学习总纲：目标、复现阶梯、各阶段主资源、进度与调整记录
 ├── EXECUTION.md           计划执行文档：每个阶段按单元写明学什么、看什么资源、做什么实践
+├── units/                 单元文档：每个单元的完整讲解、步骤和记录区，按阶段分文件夹
 ├── CLAUDE.md              给 Claude 的工作约定（Claude Code 启动时自动读取）
 ├── logs/                  每日学习日志，按月分文件夹，一天一个文件
 ├── inbox/                 零散问题、链接、截图，每周清理一次
@@ -45,10 +46,12 @@ self-learning/
 | 图、训练曲线、结果数字 | `code-learning/playground/outputs/<notebook 名>/` | 是 |
 | 模型权重、数据集 | 同上的 `outputs/` 和 `playground/data/` | 否 |
 | 每日日志 | `logs/YYYY-MM/YYYY-MM-DD.md` | 是 |
+| 单元文档（讲解、步骤、自己的预测和结果记录） | `units/<阶段>/<单元号>-<主题>.md` | 是 |
 
 查阅入口：
 
 - 某一天做了什么：`logs/`。
+- 某个单元当时怎么学的、自己预测了什么：`units/`。
 - 某篇论文读得怎样、复现得怎样：`project-learning/<论文名>/`，其中的复现记录链接到对应的 notebook、代码和产出。
 - 某个概念：四个学习大类，各自的 `README.md` 是清单。
 - 整体进度：`EXECUTION.md` 的勾选框，`ROADMAP.md` 的当前进度和 C 档对齐记录。

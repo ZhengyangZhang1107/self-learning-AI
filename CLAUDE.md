@@ -21,6 +21,7 @@
 | 图、训练曲线、结果数字、权重 | `code-learning/playground/outputs/<notebook 名>/` | 同上；权重不进 Git |
 | 复现记录 | `project-learning/<论文名>/notes/` | `_templates/repro-record.md` |
 | 每日日志 | `logs/YYYY-MM/YYYY-MM-DD.md` | `_templates/daily-log.md` |
+| 单元文档 | `units/<阶段>/<单元号>-<主题>.md`，如 `units/s0/0.1-tools-and-env.md` | 见下面"单元文档" |
 | 计算机基础笔记 | `basics-learning/<分类>/` | `_templates/concept-note.md` |
 | AI 系统与工程笔记 | `infra-learning/<分类>/` | `_templates/concept-note.md` |
 | 论文精读 | `project-learning/<论文名>/notes/` | 见下面"论文精读" |
@@ -35,6 +36,15 @@
 - 每篇概念笔记配一个 notebook 里的最小实验，并在笔记里写上文件名。
 - 学完一项，在对应大类 `README.md` 的清单里打勾；做完一个单元，在 `EXECUTION.md` 里打勾。
 - 文件夹和文件名不带空格。
+
+## 单元文档
+
+- 每个单元开始时，把这个单元的完整内容写成一份单元文档放进 `units/<阶段>/`，不在对话里展开讲解。对话里只回答使用者学习中遇到的问题，以及讨论哪些文档和文件需要更新。
+- 单元文档的固定结构：开头信息（阶段、用时、notebook、资源、状态）、这个单元结束时能做到什么、按步骤的讲解与实践（标出〔预测〕和〔你来写〕）、常见疑问、自检、记录区。写法参照 `units/s0/0.1-tools-and-env.md`。
+- 使用者在对话里问到的、对这个单元有普遍意义的问题，回答后同步补进该单元文档的"常见疑问"。
+- 记录区由使用者自己填，Claude 不代填。
+- 写完单元文档后，在 `EXECUTION.md` 对应单元下加上链接，并在对话里只用几句话告知文档位置和需要使用者注意的事。
+- 使用者正在做练习的文件（尤其是练习 Git 的单元），提交时不要用 `git add -A` 一并带走，只加 Claude 自己改的文件。
 
 ## 复现与公开资源
 
