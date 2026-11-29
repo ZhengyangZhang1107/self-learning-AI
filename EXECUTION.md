@@ -47,12 +47,12 @@
 
 **实践**：
 
-1. 自己在终端里激活环境并启动 JupyterLab（命令见 `playground/README.md`）。
-2. 新建 `s0-01-hello.ipynb`，写三个格子：打印一句话、算一个加法、用 Matplotlib 画一条直线。
+1. 自己在终端里激活一次环境，用 `which python` 看激活前后的区别。
+2. 在编辑器（Cursor）里装好 Python 和 Jupyter 扩展，在 `notebooks/` 下新建 `s0-01-hello.ipynb`，内核选 `playground/.venv`（步骤见 `playground/README.md`），写三个格子：打印一句话、算一个加法、用 Matplotlib 画一条直线。
 3. 做一次"重启内核并全部运行"，确认能从头跑通。
 4. **〔你来写〕** 自己完成一次 `git add`、`git commit`、`git push`，不让 Claude 代劳。
 
-**自检**：能说出"工作区、暂存区、提交"三者的区别；能解释为什么关掉终端后要重新 `source .venv/bin/activate`。
+**自检**：能说出"工作区、暂存区、提交"三者的区别；能解释为什么关掉终端后要重新 `source .venv/bin/activate`；能解释 notebook 为什么要选内核。
 
 ### 单元 0.2 Python 基础（参考 2–3 天）
 
