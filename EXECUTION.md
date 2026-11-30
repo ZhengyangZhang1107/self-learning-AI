@@ -78,7 +78,7 @@
 
 ### 单元 0.3 NumPy 与 Matplotlib（参考 2 天）
 
-- [ ] 完成
+- [x] 完成
 
 单元文档：[units/s0/0.3-numpy-and-matplotlib.md](units/s0/0.3-numpy-and-matplotlib.md)
 
@@ -96,6 +96,8 @@
 ### 单元 0.4 数学最小集（参考 2–3 天，可与 0.2、0.3 穿插）
 
 - [ ] 完成
+
+单元文档：[units/s0/0.4-math-minimum.md](units/s0/0.4-math-minimum.md)
 
 **要学的**：
 
