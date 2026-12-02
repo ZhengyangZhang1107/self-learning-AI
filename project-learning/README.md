@@ -22,6 +22,7 @@
 | VGGT | facebookresearch/vggt | A | 未读 |
 | TRELLIS | microsoft/TRELLIS | A | 未读 |
 | TRELLIS.2 | microsoft/TRELLIS.2 | A | 未读 |
+| GenRecon | kasothaphie/GenRecon | 待定 | 未读（2026-12-02 归档论文和代码） |
 
 ## 要自己重写的经典论文
 
