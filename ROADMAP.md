@@ -2,7 +2,7 @@
 
 以大疆两份岗位 JD 强调的 3D/4D 场景重建、生成与仿真为主线，拓展具身智能、WAM、VLA、VLN 与 MLLM，逐步建立独立研究、算法实现和工程交付能力。
 
-最后更新：2026-11-29
+最后更新：2026-12-02
 
 ## 目标与能力主线
 
@@ -62,6 +62,26 @@
 
 **"自己重写"一栏是固定的经典论文。"目标工作"一栏只是当前候选**：`project-learning/` 下的待读队列会不断更新，每个阶段开始时从当时的队列里重新选，不受上表限制。选的标准是经典、有影响力、和本阶段重写的内容直接相关。
 
+### 目标项目：GenRecon
+
+2026-12-02 定下的主线终点：复现 GenRecon（Schmid 等，2026，《GenRecon: Bridging Generative Priors for Multi-View 3D Scene Reconstruction》，arXiv:2605.23888）。它把 TRELLIS.2 的物体级生成模型推广到场景级，从多张带位姿的图片重建室内场景的 PBR 网格。来源记录见 `project-learning/GenRecon/source.md`。
+
+它在 TRELLIS.2 之上新增四个模块，各阶段末尾各重写一个小规模版本：
+
+| 模块 | 做什么 | 论文位置 | 小规模重写放在 |
+| --- | --- | --- | --- |
+| 多视图特征聚合 | 用均值、方差和两个小 MLP 合并多张图的特征，不依赖图的顺序 | 公式 1、2 | 阶段 2 末尾 |
+| LoRA 与零初始化注入 | 冻结原模型，只训练低秩适配器；新条件经零初始化层加入 | 3.1 节、附录 A | 阶段 2 末尾 |
+| 分块联合生成 | 每一步去噪后在块的重叠区取平均（MultiDiffusion 式） | 公式 3 | 阶段 3 末尾，先做二维图像版 |
+| 投影式特征提升 | 把体素投影到各张图上取回图像特征 | 3.1 节 | 阶段 4 |
+
+档位安排：
+
+- **通读**：现在做一次，用 `research-learning-loop` 出报告，目的是得到"不懂的概念对应哪个单元"的地图，不要求读懂。
+- **A 档**（阶段 4）：先精读并跑通 TRELLIS.2，再用官方权重跑通 GenRecon 推理，对象是一个 ScanNet++ 场景或自己拍的房间。需要云端 NVIDIA 显卡；论文和仓库 README 都没写显存要求，到时实测。自己拍的数据要先用 COLMAP 算相机位姿。
+- **B 档**（阶段 4）：四个模块对照官方代码各重写一遍，并追踪 `reconstruct_scene.py` 的完整路径。
+- **C 档**（待定）：用官方权重复算评测指标，例如论文表 2 的 ScanNet++ Chamfer 0.0688、F-score@10cm 0.7771。仓库里没有看到评测脚本和 25 个场景的名单，A、B 档完成后再决定做不做。从头训练不做：论文用 5000 个房间、全局批大小 32，配置里三个模型的步数是 10 万到 100 万。
+
 ### 阶段 0 起步
 - 重写：用 NumPy 实现线性回归和梯度下降，画出 loss 曲线；micrograd（约 100 行的自动求导引擎）
 - 用到的基础：Python 语法、NumPy、Matplotlib、Jupyter、Git；向量与矩阵运算、导数与链式法则；浮点数表示
@@ -84,12 +104,14 @@
 - 用到的基础：注意力、多头注意力、位置编码、LayerNorm、自监督预训练；针孔相机、内外参、坐标系变换、深度图与点图
 - 主资源：《Zero to Hero》后半部分（makemore 到 GPT）；《The Annotated Transformer》
 - 补充：CMU 16-825《Learning for 3D Vision》前几讲；《Multiple View Geometry in Computer Vision》的相机模型章节
+- GenRecon 模块：多视图特征聚合（论文公式 1、2）；在自己写的小 Transformer 上实现 LoRA 和零初始化的条件注入
 - 验收：能不看代码写出缩放点积注意力；能画出 VGGT 的信息流；能说清图内注意力和全局注意力的区别
 
 ### 阶段 3 生成模型
 - 重写：VAE（Kingma 与 Welling，2013，《Auto-Encoding Variational Bayes》），MNIST；DDPM（Ho 等，2020，《Denoising Diffusion Probabilistic Models》），MNIST；Flow Matching（Lipman 等，2022），先二维点集再 MNIST；无分类器引导（Ho 与 Salimans，2022）；小型 DiT（Peebles 与 Xie，2023，《Scalable Diffusion Models with Transformers》）
 - C 档：DDPM 在 CIFAR-10 上的 FID，论文表 1 为 3.17；论文附录 B 写明训练 80 万步，需要云端显卡，可选
 - 目标工作（当前候选）：TRELLIS，再到 TRELLIS.2。这一阶段只读论文和追踪代码，推理放到阶段 4
+- GenRecon 模块：在自己训练的二维流匹配模型上实现分块联合生成（论文公式 3，重叠区取平均）
 - 用到的基础：概率分布、期望、KL 散度、最大似然、ELBO、重参数化、潜空间扩散
 - 主资源：MIT 6.S184《Generative AI with Stochastic Differential Equations》；Lilian Weng 博客《What are Diffusion Models?》
 - 补充：Hugging Face《Diffusion Models Course》
@@ -100,6 +122,7 @@
 - 重写：NeRF（Mildenhall 等，2020）小型版；用一组 2D 高斯拟合一张图片，再写简化的可微光栅化
 - C 档：NeRF 在 lego 场景上的 PSNR，论文表 4 为 32.54（合成数据集八个场景平均 31.01）
 - 目标工作（当前候选）：3DGS（Kerbl 等，2023，《3D Gaussian Splatting for Real-Time Radiance Field Rendering》）官方代码；在云端跑通 TRELLIS 推理并做机制小实验
+- GenRecon：投影式特征提升模块；跑通 TRELLIS.2 后做 GenRecon 的 A 档和 B 档；学 COLMAP 的基本用法
 - 用到的基础：体渲染、网格、体素与 SDF、稀疏体素；GPU 并行计算和 CUDA 的基本概念；SSH 与远程服务器
 - 主资源：GAMES101《现代计算机图形学入门》（闫令琪，中文授课）；CMU 16-825《Learning for 3D Vision》
 - 补充：nerfstudio 与 gsplat 的文档
@@ -132,8 +155,9 @@
 | 1 | ResNet-20，CIFAR-10 | 测试错误率 8.75% | | 未开始 | |
 | 3 | DDPM，CIFAR-10 | FID 3.17 | | 未开始 | |
 | 4 | NeRF，lego | PSNR 32.54 | | 未开始 | |
+| 4 之后 | GenRecon，ScanNet++（官方权重复算，待定） | Chamfer 0.0688，F-score@10cm 0.7771 | | 待定 | |
 
-论文指标于 2026-11-27 对照 arXiv 原文的 HTML 版本核实（ResNet 表 6、DDPM 表 1、NeRF 表 4）。
+论文指标于 2026-11-27 对照 arXiv 原文的 HTML 版本核实（ResNet 表 6、DDPM 表 1、NeRF 表 4）。GenRecon 的指标于 2026-12-02 对照本地 PDF（arXiv v1）的表 2 核实。
 
 ## 卡住时怎么办
 
@@ -166,8 +190,8 @@ VLN 是任务方向，MLLM、VLA、WAM 是不同侧重的模型范式；它们�
 
 ## 当前进度与调整方式
 
-- **当前进度**：2026-11-27 完成学习树搭建和 playground 环境（Python 3.12，NumPy、Matplotlib、JupyterLab、PyTorch 已装好并验证），处于阶段 0 起点。
-- **下一步**：按 `EXECUTION.md` 从阶段 0 的单元 0.1 开始。
+- **当前进度**：阶段 0，单元 0.1 到 0.3 已做，正在做单元 0.4。2026-12-02 定下 GenRecon 为目标项目，论文和官方代码已归档。
+- **下一步**：继续单元 0.4；GenRecon 的通读时间由使用者定。
 - **待落实条件**：阶段 4 起需要的云端 NVIDIA 显卡。Claude 在阶段 3 过半时提醒，使用者负责准备。
 
 本文件维护当前有效的总框架。阶段推进时更新进度；遇到目标、时间、算力变化或待读队列有重要更新时，调整相关阶段的内容、顺序或长度，并在下表简记原因。
@@ -180,6 +204,7 @@ VLN 是任务方向，MLLM、VLA、WAM 是不同侧重的模型范式；它们�
 | 2026-11-27 | 目录改为按主题组织（theory、code、basics、infra、project、my-projects），本文件从 `3DLearning/world model learning/README.md` 移到根目录 | 一个概念只写一处，论文笔记与概念笔记互相引用 |
 | 2026-11-27 | 阶段框架改为阶段 0–6，从零起步；具身与多模态方向移到阶段 6 之后 | 先建立编程、深度学习和 3D 基础，再扩展 |
 | 2026-11-27 | 改为以复现经典论文为主线：每阶段"自己重写 + 目标工作"，复现分 A/B/C 三档；基础知识先用公开资源；去掉每周小时数和按周时间表；目标工作不写死，随待读队列更新 | 以工程和项目为导向，在复现中学习；待读队列会持续增加新论文 |
+| 2026-12-02 | 定下 GenRecon 为目标项目：现在通读，阶段 2、3、4 各加一个小模块重写，阶段 4 做 A 档和 B 档，C 档待定 | 使用者选定的复现对象；它建立在 TRELLIS.2 之上，现有阶梯正好是它的前置 |
 
 ## 协作与上传约定
 
