@@ -1,212 +1,189 @@
-# 学习总纲
+# Self Learning · World Model Learning 项目驱动学习总纲
 
-以大疆两份岗位 JD 强调的 3D/4D 场景重建、生成与仿真为主线，拓展具身智能、WAM、VLA、VLN 与 MLLM，逐步建立独立研究、算法实现和工程交付能力。
+[首页](README.md) · [首个任务](projects/P01-multi-view-reconstruction/TASKS.md) · [接手与开发](#engineering) · [持续科研](#research) · [按需补基础](#foundations)
 
-最后更新：2026-12-02
+**入职前目标**　拿到一份陌生的重建仓库，能独立运行、解释一条数据流、定位错误、增加功能，再用实验判断改动是否值得保留。最终交付一份别人能运行、能评测、能继续修改的小系统。
 
-## 目标与能力主线
+用公开数据、合成样例和开源代码训练。室内高精度量房、工程测绘与土方量计算、生产级 CAD/BIM 交付等业务研发留到入职后，按实际分工和数据条件开展。它们不计入入职前验收。
 
-- **数学与算法基础**：线性代数、微积分、概率统计、优化、数据结构与算法。
-- **编程与计算机基础**：Python、C++、深度学习框架、计算机系统与开发工具。
-- **硬件与传感器基础**：CPU/GPU、内存与性能，相机/IMU、标定与时空对齐。
-- **JD 核心能力**：多视图几何、3D/4D 重建、场景表示与渲染、生成模型、可控场景生成与仿真评测。
-- **具身与多模态能力**：环境理解、动作条件预测、决策规划、策略学习、导航与反馈控制。
-- **研究与工程能力**：论文精读、源码追踪、复现验证、改进实验、评测、优化与部署。
+## 路线与成果
 
-以长期覆盖领域知识体系为目标。按三种深度推进：核心方向深入实现，关联方向完成代表性实验，拓展方向建立概念与论文地图；随基础、项目需求与算力条件调整深度。
+| 综合研发项目 | 选用资源 | 最小可见成果 | 能力验收 |
+|---|---|---|---|
+| [P01 多视图三维重建](#p01) | 01–04 | 一组 RGB、深度和点云 | 能解释并替换网络中的一个模块 |
+| [P02 高精度神经表面重建](#p02) | 05–10 | 同一场景的 Mesh 与误差图 | 能分辨画质提升和几何改善 |
+| [P03 视觉几何基础模型](#p03) | 11–15 | 多方法对照表与失败样例 | 能处理相机、尺度和先验差异 |
+| [P04 多传感器定位与建图](#p04) | 16–20 | 轨迹、地图与误差曲线 | 能区分标定问题和算法漂移 |
+| [P05 空间理解与算法工程交付](#p05) | 21–25 | 可重复运行的评测工具 | 能在精度约束下优化并交接模块 |
+| [P06 三维生成、世界模型与具身智能](#p06) | 26–34 | 一个生成、预测或仿真演示 | 能说明预测与实际执行的差异 |
 
-## 学习方式：以复现为主线
+先从 [P01 · V0.1](projects/P01-multi-view-reconstruction/TASKS.md) 拿到第一张深度图。遇到表面噪声进入 P02，想比较重建方案进入 P03，怀疑位姿或时间同步问题进入 P04。P05 复用前面已做出的模块。P06 按兴趣和算力选择一支。
 
-以工程和项目为导向。每个阶段围绕"复现经典论文和优秀项目"展开，数学、理论、算法、计算机基础和工程能力都在复现用到时才学。
+**如何取舍**　P01–P06 是综合项目，01–34 是稳定的资料编号。每次选能回答当前问题的工作，所选实验有证据后才勾选并追加结果链接。其余保留为备选，24 只作接口调研。项目进度看各自的 `TASKS.md`，不要求读完所有论文。
 
-- **每个阶段两部分**：先自己从空文件重写经典论文（小规模），再把学到的东西用到一篇目标方向的大工作上（跑通并追踪代码）。
-- **基础知识先找公开资源**：每个阶段指定主资源，不自己从头写教材式笔记。英文原版优先，搭配中文翻译。资源名称见各阶段和各大类 `README.md`，由使用者自己查找下载。
-- **笔记只写三样**：卡住的地方、自己的数值例子、这个概念在所复现论文里的作用。
-- **从阶段 1 起每个阶段都读论文**，读的就是当前要复现的那篇。
+## 五条能力主线
 
-### 复现分三档
+| 能力 | 每次迭代留下的证据 |
+|---|---|
+| 算法研发 | 能解释输入、输出和假设的独立实现，配一个数值例子 |
+| 大型仓库开发 | 一条真实调用路径、一次可审查的功能改动和对应测试 |
+| 科研研究 | 一个可证伪的假设、基线、受控实验和局限 |
+| 工程落地 | 环境、运行命令、性能与精度对比，以及复跑结果 |
+| 持续学习 | 新工作与已有方法的差异，采纳、暂缓或放弃的理由 |
 
-| 档 | 名称 | 含义 |
+围绕一个需求交叉练习三种工作。**接手**时从现有推理链路切入，**构建**时独立实现一个有明确接口的模块，**研究**时在同样的输入上检验论文中的一项主张。基础知识在遇到具体问题时补充。
+
+<a id="p01"></a>
+<a id="stage-1"></a>
+## P01 · 多视图三维重建系统
+
+**研发问题**　给定多张有重叠的照片和相机参数，如何得到可信的深度、置信度与点云？
+
+先保留一组基线预测，再增加可视化和点云过滤，最后替换核心模块并接入位姿估计。[项目工作区](projects/P01-multi-view-reconstruction/README.md) · [V0.1 至 V1.1+ 的任务](projects/P01-multi-view-reconstruction/TASKS.md)
+
+- [ ] **01 · MVSNet**　先从已有权重得到预测深度，再用 PyTorch 实现代价体和深度回归，在留出样本上量化误差。[论文 · ECCV 2018](https://arxiv.org/abs/1804.02505) · [作者实现](https://github.com/YoYo000/MVSNet) · [第三方 PyTorch 实现](https://github.com/xy-guo/MVSNet_pytorch)
+- [ ] **02 · CasMVSNet**　实现由粗到细的深度搜索。固定输入分辨率和视图数，对比单尺度与级联网络的误差、显存和推理耗时。[论文 · CVPR 2020](https://arxiv.org/abs/1912.06378) · [代码](https://github.com/alibaba/cascade-stereo)
+- [ ] **03 · LightGlue**　固定 SIFT 特征，比较最近邻和 LightGlue 的匹配内点率与位姿误差，分析一组弱纹理失败案例。[论文 · ICCV 2023](https://arxiv.org/abs/2306.13643) · [代码与示例](https://github.com/cvg/LightGlue)
+- [ ] **04 · COLMAP / SfM**　用公开图片恢复位姿、三角化并运行光束法平差（BA）。将相机参数接入 01，核对分辨率、坐标系和尺度。[SfM 论文](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf) · [MVS 论文](https://demuc.de/papers/schoenberger2016mvs.pdf) · [COLMAP](https://github.com/colmap/colmap) · [增量重建示例](https://github.com/colmap/colmap/blob/main/python/examples/custom_incremental_pipeline.py)
+
+**模块练习**　从 [DTU](https://roboimagedata.compute.dtu.dk/?page_id=36) 选择一组已标定图片，对照[网络前向](https://github.com/xy-guo/MVSNet_pytorch/blob/master/models/mvsnet.py)与[投影和回归](https://github.com/xy-guo/MVSNet_pytorch/blob/master/models/module.py)。具体的数值检查与代码入口见 [P01 模块表](projects/P01-multi-view-reconstruction/README.md)。
+
+<a id="p02"></a>
+<a id="stage-2"></a>
+## P02 · 高精度神经表面重建系统
+
+**研发问题**　渲染更清晰时，表面几何是否也更准确？先从公开场景建立评测基线，再沿 Python、C++ 和 CUDA 追踪一次光栅化。选择一个几何约束做消融，展示同一视角下的 RGB、法向和误差图。
+
+- [ ] **05 · NeRF**　手写射线采样与体渲染，用留出视角检查新视图合成。[论文 · ECCV 2020](https://www.matthewtancik.com/nerf) · [Tiny-NeRF Notebook](https://github.com/bmild/nerf/blob/master/tiny_nerf.ipynb)
+- [ ] **06 · 3DGS**　从单个高斯的投影和透明度合成开始，追踪增密、剪枝和 CUDA 渲染，记录画质、速度与显存。[论文 · SIGGRAPH 2023](https://arxiv.org/abs/2308.04079) · [代码](https://github.com/graphdeco-inria/gaussian-splatting)
+- [ ] **07 · 2DGS**　固定 DTU 场景和训练配置，仅切换法向一致性损失，对比提取的 Mesh、几何误差与渲染质量。[论文 · SIGGRAPH 2024](https://arxiv.org/abs/2403.17888) · [代码](https://github.com/hbb1/2d-gaussian-splatting) · [损失启用条件](https://github.com/hbb1/2d-gaussian-splatting/blob/main/train.py)
+- [ ] **08 · GSPrior**　检查截断符号距离场（TSDF）如何约束高斯，比较平面偏差和漂浮点。[论文 · CVPR 2026](https://arxiv.org/abs/2603.19682) · [代码](https://github.com/takeshie/GSPrior)
+- [ ] **09 · DP-GS**　固定稀疏视角与评测区域，验证深度传播对缺失表面和几何误差的影响。[论文 · ECCV 2026](https://arxiv.org/abs/2607.03765) · [代码](https://github.com/hanl2010/DP-GS)
+- [ ] **10 · TopoSurfel**　追踪高斯表面元素与 Mesh 的相互约束，对比弱纹理区域的完整度和错误连接。[论文 · SIGGRAPH Asia 2026](https://arxiv.org/abs/2608.20687) · [代码](https://github.com/Fan-Treasure/TopoSurfel)
+
+**验收**　固定相机、视图划分、裁剪和评测方式。分别记录 PSNR/SSIM、表面准确度和完整度。做 07 时检查当前版本的损失启用条件，确保两组实验覆盖损失生效的区间。保留至少一个与预期不符的例子，解释可能原因。
+
+<a id="p03"></a>
+<a id="stage-3"></a>
+## P03 · AI 三维重建与视觉几何基础模型平台
+
+**研发问题**　传统几何、学习式重建和两者结合各在什么场景下失效？复用 P01 的输入和评测，先为两个方法适配同一输出格式，再决定值得加入的新方法。
+
+- [ ] **11 · Depth Anything V2**　比较相对深度与米制深度模型，在有参考深度的区域检查尺度和边缘误差。[论文 · NeurIPS 2024](https://arxiv.org/abs/2406.09414) · [代码](https://github.com/DepthAnything/Depth-Anything-V2)
+- [ ] **12 · VGGT**　从照片预测相机和三维点，比较开启与关闭 BA 时的位姿误差和耗时。[论文 · CVPR 2025](https://arxiv.org/abs/2503.11651) · [代码](https://github.com/facebookresearch/vggt)
+- [ ] **13 · Scaffold3D**　检查稀疏 SfM 对稠密点图的引导作用，对照已知尺度的公开样例分析尺度漂移。[论文 · NeurIPS 2026](https://arxiv.org/abs/2611.41905) · [代码](https://github.com/ethz-vlg/scaffold3d)
+- [ ] **14 · S2S-MVS**　给定相同内外参和视图，对比局部、全局代价体和 02 的深度结果。[论文 · NeurIPS 2026](https://arxiv.org/abs/2609.24850) · [代码](https://github.com/AoxiangFan/S2S_MVS_release) · [示例 Notebook](https://github.com/AoxiangFan/S2S_MVS_release/blob/main/notebooks/demo.ipynb)
+- [ ] **15 · PaGeR**　从单张全景图估计深度和法向，检查全景接缝及墙面尺度误差。[论文 · NeurIPS 2026](https://arxiv.org/abs/2605.26368) · [代码](https://github.com/prs-eth/PaGeR)
+
+**验收**　按仅有图像、已知相机、额外尺度或深度先验分组。对照对齐前后的误差与耗时，注明坐标约定、单位和无效区域。
+
+**跨项目课题 · GenRecon**　保留[原有来源和源码记录](research/papers/GenRecon/source.md)与[论文](https://arxiv.org/abs/2605.23888)。从多视图特征聚合、投影式特征提升、LoRA 与零初始化条件注入、分块联合生成中挑一个模块独立实现。P03 验证几何，P06 研究生成先验，P05 检查接口和性能。分别标识观测区域和生成区域。
+
+<a id="p04"></a>
+<a id="stage-4"></a>
+## P04 · 多传感器融合与定位建图系统
+
+**研发问题**　如何从一次轨迹异常追溯到时间戳、外参、运动补偿或状态估计？选用公开录制数据，一次只改变一个参数。
+
+- [ ] **16 · ORB-SLAM3**　在 EuRoC 序列上跑通视觉定位，查看关键帧、跟踪丢失与回环前后的漂移。[论文](https://arxiv.org/abs/2007.11898) · [代码](https://github.com/UZ-SLAMLab/ORB_SLAM3)
+- [ ] **17 · Kalibr**　用公开数据估计相机与 IMU 的外参和时间偏移，解释残差图。[标定论文](https://www.research-collection.ethz.ch/items/487b06bb-dcbe-411d-ab46-8580147273ac) · [标定工具](https://github.com/ethz-asl/kalibr) · [示例数据](https://github.com/ethz-asl/kalibr/wiki/Downloads)
+- [ ] **18 · VINS-Mono**　跟踪 IMU 预积分与滑动窗口优化，改变时间偏移，比较轨迹误差。[论文](https://arxiv.org/abs/1708.03852) · [代码](https://github.com/HKUST-Aerial-Robotics/VINS-Mono)
+- [ ] **19 · FAST-LIO2**　解析雷达点与 IMU 时间戳，检查运动补偿对墙面重影的影响。[论文](https://arxiv.org/abs/2107.06829) · [代码](https://github.com/hku-mars/FAST_LIO)
+- [ ] **20 · SE(3)-LIO**　在两种方法均支持的同一序列上与 19 对比，报告快速运动段的漂移和处理耗时。[论文 · ICRA 2026](https://arxiv.org/abs/2603.16118) · [代码](https://github.com/url-kaist/se3-lio)
+
+**验收**　使用 [evo](https://github.com/MichaelGrupp/evo) 计算绝对轨迹误差和相对位姿误差，记录时间戳关联、坐标系和尺度对齐方式。用一段轨迹和一处地图细节解释变化。
+
+<a id="p05"></a>
+<a id="stage-5"></a>
+## P05 · 空间理解与算法工程交付
+
+**研发问题**　如何让另一个开发者接手一个几何模块、复现它的结果，并判断新版本是否值得采用？
+
+**入职前练习**　从 P01 的反投影或 P03 的点云评测函数中选一个。提供固定输入、预期输出和运行命令。用已知深度的合成平面验证正确性，再故意引入单位或相机方向错误，用测试定位它。最后用性能分析找到实际瓶颈，改动一个实现并检查回归。
+
+- [ ] **21 · Point Transformer V3**　用带标注的公开点云计算各类别交并比，定位一种边界错误。[论文 · CVPR 2024](https://arxiv.org/abs/2312.10035) · [PTv3](https://github.com/Pointcept/PointTransformerV3) · [Pointcept](https://github.com/Pointcept/Pointcept)
+- [ ] **22 · SpatialLM**　读取示例点云的结构化预测，检查类别、坐标系、遗漏和多检。[论文 · NeurIPS 2025](https://arxiv.org/abs/2506.07491) · [代码](https://github.com/manycore-research/SpatialLM)
+- [ ] **23 · SceneAligner**　在作者示例上检查跨视角对应关系，用可视化定位对齐错误。[论文 · NeurIPS 2026](https://arxiv.org/abs/2605.22581) · [代码](https://github.com/Cornell-VAILab/SceneAligner)
+- [ ] **24 · Scan-to-CAD / BIM（仅参考）**　作为接口阅读材料，选读点云、几何对象与文件单位的映射。业务实现留到入职后。[Cloud2BIM 论文](https://arxiv.org/abs/2503.11498) · [作者代码](https://github.com/VaclavNezerka/Cloud2BIM) · [ezdxf](https://github.com/mozman/ezdxf) · [IfcOpenShell](https://github.com/IfcOpenShell/IfcOpenShell)
+- [ ] **25 · 重建系统优化与部署**　封装一个已有重建模块，用相同公开输入比较优化前后的耗时、峰值内存和几何误差，在干净环境复跑。[性能分析教程](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) · [gsplat](https://github.com/nerfstudio-project/gsplat) · [FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps/) · [Docker](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/) · [ONNX Runtime](https://github.com/microsoft/onnxruntime)
+
+**验收**　给出一条复跑命令、一个能发现错误的测试，以及同硬件同输入的精度、延迟和内存对比。说明适用输入、已知局限和交接时最值得检查的代码位置。未达到预期的优化也保留结论。
+
+<a id="p06"></a>
+<a id="stage-6"></a>
+## P06 · 三维生成、世界模型与具身智能
+
+**研发问题**　如何区分生成合理的外观、恢复真实的三维结构，以及预测动作造成的变化？选择下面一条支线，完整记录输入、基线与评价条件。
+
+### 三维生成与空间理解
+
+- [ ] **26 · DDPM**　实现加噪、噪声预测和反向采样，可视化同一样本的去噪过程。[论文](https://arxiv.org/abs/2006.11239) · [作者代码](https://github.com/hojonathanho/diffusion) · [PyTorch 简化实现](https://github.com/cloneofsimo/minDiffusion)
+- [ ] **27 · TRELLIS.2**　从单图生成三维资产，用留出照片核对背面几何和纹理，标出无观测依据的部分。[论文](https://arxiv.org/abs/2512.14692) · [代码](https://github.com/microsoft/TRELLIS.2)
+- [ ] **28 · Qwen3-VL / MLLM**　用带标注的公开多视图样例做空间问答，区分方向、遮挡和相对距离判断错误。[技术报告](https://arxiv.org/abs/2511.21631) · [代码](https://github.com/QwenLM/Qwen3-VL)
+
+### 动态重建与世界模型
+
+- [ ] **29 · Any4D**　对动态片段做时空重建，分开观察相机运动、静态背景漂移和运动物体轨迹。[论文 · CVPR 2026](https://arxiv.org/abs/2512.10935) · [代码](https://github.com/Any-4D/Any4D)
+- [ ] **30 · WorldStereo**　指定相机轨迹生成视频，用回到起点的相机路径检查空间一致性，注明实际使用的模型版本。[论文](https://arxiv.org/abs/2603.02049) · [代码与权重说明](https://github.com/FuchengSu/WorldStereo)
+- [ ] **31 · LeWorldModel**　在 PushT 中改变动作序列，比较单步预测、多步误差和规划成功率。[论文](https://arxiv.org/abs/2603.19312) · [代码](https://github.com/wagmi97/LeWorldModel)
+
+### 导航、操作与世界动作模型
+
+- [ ] **32 · JanusVLN / 视觉语言导航**　在仿真环境中执行导航指令，记录成功率、路径效率和走错路的位置。[论文 · ICLR 2026](https://openreview.net/pdf?id=RnuB0Nlbd5) · [代码](https://github.com/MIV-XJTU/JanusVLN)
+- [ ] **33 · π0.5 / 视觉语言动作模型**　用 OpenPI 在 LIBERO 任务中回放策略，改变初始布局并比较任务成功率。[论文](https://arxiv.org/abs/2504.16054) · [代码](https://github.com/Physical-Intelligence/openpi)
+- [ ] **34 · DreamZero / 世界动作模型（WAM）**　追踪视频和动作联合预测的数据流。具备相应算力后，在仿真中对照预测视频与实际执行结果，记录失败原因。[论文](https://arxiv.org/abs/2602.15922) · [代码与运行要求](https://github.com/dreamzero0/dreamzero)
+
+**验收**　生成任务看留出观测的一致性，预测任务看误差随预测步数的变化，控制任务看闭环成功率。已有 [TRELLIS](research/papers/TRELLIS/source.md) 和 [Foundation4D](research/papers/Foundation4D/source.md) 可作技术背景。
+
+<a id="engineering"></a>
+## 大型仓库接手与独立开发
+
+从一条具体需求切入，先锁定一个样本和改动前的结果。用调用链决定读哪些代码。每次多承担一项原本依赖 AI 的判断，自己先预测、定位或写出关键实现。
+
+| 等级 | 训练场景 | 验收动作 |
 |---|---|---|
-| A | 跑通 | 用官方代码和权重得到结果，并追踪代码路径 |
-| B | 重写 | 不照抄官方代码，自己从空文件实现，在小数据上训练出合理结果 |
-| C | 对齐 | 自己的实现达到论文报告的指标 |
+| L1 | MVSNet 环境与入口 | 从 README 找到实际执行的命令、配置覆盖关系和权重加载点 |
+| L2 | CasMVSNet、LightGlue 数据流 | 追踪样本从读取到输出，在断点核对形状、单位和坐标系 |
+| L3 | VGGT、Depth Anything 调试 | 最小化一个错误输入，定位根因，增加一个可切换功能和回归用例 |
+| L4 | 自研重建模块 | 写清调用方、输入输出和失败条件，独立实现并替换原模块 |
+| L5 | COLMAP、Open3D 混合工程 | 从 Python 调用追到 C++ 实现，编译并验证一次局部改动 |
+| L6 | 3DGS、gsplat 性能 | 先测瓶颈，再优化一个算子，核对输出误差、耗时和显存 |
+| L7 | ORB-SLAM3、FAST-LIO2 实时系统 | 沿帧时间戳追踪线程、队列和共享状态，解释一次延迟或丢帧 |
+| L8 | P05 模块交付 | 从需求形成接口、测试、基准和运行说明，在新环境中独立复跑 |
 
-规则：
+每次交接能讲清四件事就有了可审查的成果。入口在哪里，数据怎样变化，为什么选这里修改，什么证据能证明原有行为仍然正确。
 
-- 先完成 A 档或 B 档并通过验收，再做 C 档。
-- 每个 C 档限时一周。到期没对齐，把差距和猜测的原因记下来，继续往下走。
-- C 档没对齐不影响进入下一阶段。结果记在本文件的"C 档对齐记录"表里，以后有算力再补。
+<a id="research"></a>
+## R01–R04 · 持续科研学习
 
-### 验收
+| 研究任务 | 从哪里开始 | 如何回到自己的项目 |
+|---|---|---|
+| [R01 经典论文精读与复现](research/README.md#r01) | 针对当前模块回溯一篇原始工作，读总览图、核心公式、主表及局限 | 用一个数值例子解释机制，重写关键一步并与参考实现比较 |
+| [R02 精品论文与开源工程](research/README.md#r02) | 挑一个成熟项目，沿真实调用路径找设计取舍 | 提取一个接口或评测做法，移植到自己的模块后验证 |
+| [R03 前沿追踪](research/README.md#r03) | 从具体失败案例检索新论文、技术文章和公开实现 | 记录证据、复现成本和适用边界，选出最值得检验的主张 |
+| [R04 成果转化与创新](research/README.md#r04) | 写出假设及反例，固定数据与基线，只改一个主要变量 | 对照精度、速度和失败样例，决定合入、调整或放弃 |
 
-每个阶段的验收标准：**能不看代码，讲清这次复现的每一步**（输入输出的张量形状、每个模块在做什么、损失怎么来的）。各阶段另有具体的验收项。验收不过，不进入下一阶段。
+**示例**　P02 的平面有噪声。先读 2DGS 的法向约束，定位损失加入反向传播的位置，再比较新工作对同类问题的处理。先验证仅改变法向损失权重的效果。若画质提升但表面误差没有改善，记录两项结果，保留原几何基线。
 
-## 阶段框架
+**研究深度**　调研、接手、独立重写、验证论文结论、改进创新五种深度按问题选择。跑通样例记录为推理结果，单模块实验记录为机制验证。只有在数据划分、模型、评测协议和容差可比时，才报告论文指标的复现程度。使用[复现记录模板](_templates/repro-record.md)保存差异与证据。
 
-每个阶段具体按什么顺序做、每个单元学什么和交出什么，见 [EXECUTION.md](EXECUTION.md)。本节只给大纲。
+<a id="foundations"></a>
+## 遇到问题时再查
 
-起点：从零开始，从阶段 0 学起。仓库里的旧课程资料只作参考，不算已完成的进度。
+先查[本地知识索引](knowledge/README.md)和[已有课程](resources/README.md)。能解释当前结果并验证一个预测后，回到正在开发的功能。
 
-不规定每周小时数，按计划持续推进。下表的周数是粗略估计，只用来判断进度是否明显偏离。
+| 当前问题 | 基础知识与入口 |
+|---|---|
+| 看不懂数组维度、梯度或训练循环 | [NumPy](https://numpy.org/doc/stable/user/absolute_beginners.html) · [PyTorch](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) · [注意力机制逐行实现](https://nlp.seas.harvard.edu/annotated-transformer/) |
+| 投影位置不对、位姿漂移、优化不收敛 | [相机成像与标定](https://visionbook.mit.edu/imaging_geometry.html) · [多视图几何](https://visionbook.mit.edu/multiview.html) · [Ceres 最小二乘](https://ceres-solver.org/nnls_tutorial.html) |
+| 点云错位、融合有孔洞 | [ICP 配准](https://www.open3d.org/docs/release/tutorial/pipelines/icp_registration.html) · [RGB-D 与 TSDF 融合](https://www.open3d.org/docs/release/tutorial/pipelines/rgbd_integration.html) |
+| 需要读 C++、编译或优化 CPU/GPU | [视觉 SLAM 十四讲代码](https://github.com/gaoxiang12/slambook2) · [CMake](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) · [CSAPP](https://csapp.cs.cmu.edu/3e/labs.html) · [CUDA](https://docs.nvidia.com/cuda/cuda-programming-guide/index.html) |
+| 需要管理实验、调试或写测试 | [MIT Missing Semester](https://missing.csail.mit.edu/) · [pytest](https://docs.pytest.org/en/stable/how-to/assert.html) |
 
-| 阶段 | 参考周数 | 自己重写（B 档） | C 档候选 | 目标工作（A 档，当前候选） | 算力 |
-| --- | --- | --- | --- | --- | --- |
-| 0 | 2 | NumPy 线性回归；micrograd | 无 | 无 | 本机 |
-| 1 | 3–4 | LeNet-5；ResNet | ResNet-20，CIFAR-10 | 无 | 本机 |
-| 2 | 4–5 | Transformer 小型版；ViT | 无 | 综述 Feed-Forward 3D Scene Modeling；VGGT | 本机 |
-| 3 | 5–6 | VAE；DDPM；Flow Matching；无分类器引导；小型 DiT | DDPM，CIFAR-10 | TRELLIS；TRELLIS.2（只读论文和追踪代码） | 本机，C 档需云端 |
-| 4 | 5 | NeRF；2D 高斯拟合图片与简化的可微光栅化 | NeRF，lego 场景 | 3DGS 官方代码；云端跑通 TRELLIS 推理 | 云端 |
-| 5 | 5 | CUDA 核函数；带反向传播的自定义 PyTorch 算子 | 算子通过梯度检查 | 3DGS 光栅化器源码；TRELLIS.2 的 o-voxel | 云端 |
-| 6 | 长期 | 自己的主项目 | 按项目定 | Scaffold-GS、Foundation4D 等 | 云端 |
+**算力选择**　Mac 上先用小样本验证数学、数据流和可运行的网络模块。涉及 [COLMAP 原生稠密重建](https://colmap.github.io/faq.html)、[官方 3DGS 训练](https://github.com/graphdeco-inria/gaussian-splatting) 等 CUDA 路径时，再按项目要求选择 NVIDIA 环境。
 
-**"自己重写"一栏是固定的经典论文。"目标工作"一栏只是当前候选**：`project-learning/` 下的待读队列会不断更新，每个阶段开始时从当时的队列里重新选，不受上表限制。选的标准是经典、有影响力、和本阶段重写的内容直接相关。
+## 进度与调整
 
-### 目标项目：GenRecon
-
-2026-12-02 定下的主线终点：复现 GenRecon（Schmid 等，2026，《GenRecon: Bridging Generative Priors for Multi-View 3D Scene Reconstruction》，arXiv:2605.23888）。它把 TRELLIS.2 的物体级生成模型推广到场景级，从多张带位姿的图片重建室内场景的 PBR 网格。来源记录见 `project-learning/GenRecon/source.md`。
-
-它在 TRELLIS.2 之上新增四个模块，各阶段末尾各重写一个小规模版本：
-
-| 模块 | 做什么 | 论文位置 | 小规模重写放在 |
-| --- | --- | --- | --- |
-| 多视图特征聚合 | 用均值、方差和两个小 MLP 合并多张图的特征，不依赖图的顺序 | 公式 1、2 | 阶段 2 末尾 |
-| LoRA 与零初始化注入 | 冻结原模型，只训练低秩适配器；新条件经零初始化层加入 | 3.1 节、附录 A | 阶段 2 末尾 |
-| 分块联合生成 | 每一步去噪后在块的重叠区取平均（MultiDiffusion 式） | 公式 3 | 阶段 3 末尾，先做二维图像版 |
-| 投影式特征提升 | 把体素投影到各张图上取回图像特征 | 3.1 节 | 阶段 4 |
-
-档位安排：
-
-- **通读**：现在做一次，用 `research-learning-loop` 出报告，目的是得到"不懂的概念对应哪个单元"的地图，不要求读懂。
-- **A 档**（阶段 4）：先精读并跑通 TRELLIS.2，再用官方权重跑通 GenRecon 推理，对象是一个 ScanNet++ 场景或自己拍的房间。需要云端 NVIDIA 显卡；论文和仓库 README 都没写显存要求，到时实测。自己拍的数据要先用 COLMAP 算相机位姿。
-- **B 档**（阶段 4）：四个模块对照官方代码各重写一遍，并追踪 `reconstruct_scene.py` 的完整路径。
-- **C 档**（待定）：用官方权重复算评测指标，例如论文表 2 的 ScanNet++ Chamfer 0.0688、F-score@10cm 0.7771。仓库里没有看到评测脚本和 25 个场景的名单，A、B 档完成后再决定做不做。从头训练不做：论文用 5000 个房间、全局批大小 32，配置里三个模型的步数是 10 万到 100 万。
-
-### 阶段 0 起步
-- 重写：用 NumPy 实现线性回归和梯度下降，画出 loss 曲线；micrograd（约 100 行的自动求导引擎）
-- 用到的基础：Python 语法、NumPy、Matplotlib、Jupyter、Git；向量与矩阵运算、导数与链式法则；浮点数表示
-- 主资源：Karpathy《Neural Networks: Zero to Hero》第 1 讲；3Blue1Brown《Essence of Linear Algebra》《Essence of Calculus》
-- 补充：MIT《The Missing Semester of Your CS Education》
-- 验收：能手推线性回归的梯度；能讲清 micrograd 里一次反向传播经过了哪些节点；notebook 能从头到尾一次跑通
-
-### 阶段 1 卷积网络
-- 重写：LeNet-5（LeCun 等，1998，《Gradient-Based Learning Applied to Document Recognition》）；ResNet（He 等，2015，《Deep Residual Learning for Image Recognition》）
-- C 档：ResNet-20 在 CIFAR-10 上的测试错误率，论文表 6 为 8.75%（即准确率 91.25%）
-- 用到的基础：MLP、反向传播、损失函数、SGD 与 Adam、过拟合与正则化、BatchNorm、卷积与残差连接；PyTorch 张量、自动求导、nn.Module、训练循环、DataLoader
-- 主资源：Stanford CS231n；《Dive into Deep Learning》（中文版即李沐《动手学深度学习》）
-- 补充：3Blue1Brown《Neural Networks》系列；PyTorch 官方 Tutorials
-- 验收：能说出反向传播每一步的张量形状；LeNet-5 在 MNIST 上测试准确率 98% 以上；能解释残差连接为什么让深层网络更容易训练
-
-### 阶段 2 Transformer 与前馈式 3D 重建
-- 重写：Transformer（Vaswani 等，2017，《Attention Is All You Need》），做成字符级小语言模型；ViT（Dosovitskiy 等，2020，《An Image is Worth 16x16 Words》），在 CIFAR-10 上训练
-- 小实验：用 DINOv2 的预训练权重提取图像特征并可视化（VGGT 和 TRELLIS 都用它做图像编码器）；用内参把一张深度图反投影成点云
-- 目标工作（当前候选）：综述 Feed-Forward 3D Scene Modeling（建领域地图）；VGGT（论文、代码追踪，本机尝试推理）
-- 用到的基础：注意力、多头注意力、位置编码、LayerNorm、自监督预训练；针孔相机、内外参、坐标系变换、深度图与点图
-- 主资源：《Zero to Hero》后半部分（makemore 到 GPT）；《The Annotated Transformer》
-- 补充：CMU 16-825《Learning for 3D Vision》前几讲；《Multiple View Geometry in Computer Vision》的相机模型章节
-- GenRecon 模块：多视图特征聚合（论文公式 1、2）；在自己写的小 Transformer 上实现 LoRA 和零初始化的条件注入
-- 验收：能不看代码写出缩放点积注意力；能画出 VGGT 的信息流；能说清图内注意力和全局注意力的区别
-
-### 阶段 3 生成模型
-- 重写：VAE（Kingma 与 Welling，2013，《Auto-Encoding Variational Bayes》），MNIST；DDPM（Ho 等，2020，《Denoising Diffusion Probabilistic Models》），MNIST；Flow Matching（Lipman 等，2022），先二维点集再 MNIST；无分类器引导（Ho 与 Salimans，2022）；小型 DiT（Peebles 与 Xie，2023，《Scalable Diffusion Models with Transformers》）
-- C 档：DDPM 在 CIFAR-10 上的 FID，论文表 1 为 3.17；论文附录 B 写明训练 80 万步，需要云端显卡，可选
-- 目标工作（当前候选）：TRELLIS，再到 TRELLIS.2。这一阶段只读论文和追踪代码，推理放到阶段 4
-- GenRecon 模块：在自己训练的二维流匹配模型上实现分块联合生成（论文公式 3，重叠区取平均）
-- 用到的基础：概率分布、期望、KL 散度、最大似然、ELBO、重参数化、潜空间扩散
-- 主资源：MIT 6.S184《Generative AI with Stochastic Differential Equations》；Lilian Weng 博客《What are Diffusion Models?》
-- 补充：Hugging Face《Diffusion Models Course》
-- 验收：能推导 ELBO；能讲清 DDPM 训练时一个样本从取数据到算出损失的每一步；能说清 TRELLIS 两个生成阶段分别生成什么
-- **云端 GPU 提醒点**：本阶段过半时，Claude 给出阶段 4 需要的显存和预计用时，使用者开始准备
-
-### 阶段 4 3D 表示与渲染
-- 重写：NeRF（Mildenhall 等，2020）小型版；用一组 2D 高斯拟合一张图片，再写简化的可微光栅化
-- C 档：NeRF 在 lego 场景上的 PSNR，论文表 4 为 32.54（合成数据集八个场景平均 31.01）
-- 目标工作（当前候选）：3DGS（Kerbl 等，2023，《3D Gaussian Splatting for Real-Time Radiance Field Rendering》）官方代码；在云端跑通 TRELLIS 推理并做机制小实验
-- GenRecon：投影式特征提升模块；跑通 TRELLIS.2 后做 GenRecon 的 A 档和 B 档；学 COLMAP 的基本用法
-- 用到的基础：体渲染、网格、体素与 SDF、稀疏体素；GPU 并行计算和 CUDA 的基本概念；SSH 与远程服务器
-- 主资源：GAMES101《现代计算机图形学入门》（闫令琪，中文授课）；CMU 16-825《Learning for 3D Vision》
-- 补充：nerfstudio 与 gsplat 的文档
-- 验收：能解释一张图片是怎样由一组高斯渲染出来的；能追踪 TRELLIS 从输入图片到输出资产的代码路径
-
-### 阶段 5 C++ 与 CUDA 算子（需要 NVIDIA 显卡）
-- 重写：向量加法核函数；一个带反向传播的自定义 PyTorch CUDA 算子
-- C 档：自己写的算子通过梯度检查
-- 目标工作（当前候选）：3DGS 的可微光栅化器源码；TRELLIS.2 的 o-voxel
-- 用到的基础：C++ 语法与内存模型、CMake、编译与链接、GPU 并行的基本思想
-- 主资源：learncpp.com；Stanford CS149《Parallel Computing》
-- 补充：NVIDIA 官方 CUDA 入门教程
-- 验收：能解释光栅化器里一个核函数的每一步
-
-### 阶段 6 主项目与 AI Infra（长期）
-- 启动自己的主项目，放在 `my-projects/`
-- 目标工作从待读队列里按项目需要选，当前候选是 Scaffold-GS 和 Foundation4D
-- AI Infra 的内容见 `infra-learning/README.md`。起点任务：多卡训练一个小模型，测量每一步的时间和显存，找出瓶颈
-
-### 贯穿线：算法与计算机基础（阶段 1 起）
-- 每周几道算法题，加一两个 `basics-learning` 清单里的问题
-- 主资源：《Hello 算法》（中英双语）；CMU 15-213，教材《Computer Systems: A Programmer's Perspective》（中文版《深入理解计算机系统》）
-- 找替代资源时查《CS 自学指南》（中文课程索引）
-- 不单独占阶段，遇到论文或仓库里的触发点时优先学对应内容
-
-## C 档对齐记录
-
-| 阶段 | 复现对象 | 论文指标 | 自己的结果 | 状态 | 差距原因 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | ResNet-20，CIFAR-10 | 测试错误率 8.75% | | 未开始 | |
-| 3 | DDPM，CIFAR-10 | FID 3.17 | | 未开始 | |
-| 4 | NeRF，lego | PSNR 32.54 | | 未开始 | |
-| 4 之后 | GenRecon，ScanNet++（官方权重复算，待定） | Chamfer 0.0688，F-score@10cm 0.7771 | | 待定 | |
-
-论文指标于 2026-11-27 对照 arXiv 原文的 HTML 版本核实（ResNet 表 6、DDPM 表 1、NeRF 表 4）。GenRecon 的指标于 2026-12-02 对照本地 PDF（arXiv v1）的表 2 核实。
-
-## 卡住时怎么办
-
-- 同一个概念两次学习都没弄懂：退一步，找它依赖的更小概念，先学那个。
-- 一个 notebook 调不通超过两小时：把问题缩到最小的可复现例子，再提问。
-- C 档超过一周没对齐：记下差距，继续往下走。
-- 想整理文件夹结构：先完成本周的 notebook 再整理。
-
-## 具身智能与多模态扩展（阶段 6 之后的方向）
-
-扩展主线：**观测环境 → 建立状态表示 → 根据动作预测变化 → 选择动作 → 执行并重新观测 → 评估与反馈。**
-
-| 方向 | 学习范围 | 定位 |
-| --- | --- | --- |
-| 世界模型与 WAM（World Action Model，世界动作模型） | 动作条件的环境预测、状态与动作联合建模、利用预测辅助决策 | 理解代表方法，完成小规模预测与行动实验 |
-| VLA（Vision-Language-Action，视觉语言动作模型） | 视觉与语言到动作的映射、动作表示、模仿学习与策略评测 | 论文和源码追踪，按项目需要选择策略实验 |
-| VLN（Vision-and-Language Navigation，视觉语言导航） | 指令理解、空间定位、路径决策、导航执行与评测 | 具身闭环项目的优先候选 |
-| MLLM（Multimodal Large Language Model，多模态大语言模型） | 视觉编码、语言模型、多模态对齐、指令微调、空间理解与幻觉 | 理解机制，开展推理与任务评测 |
-| 机器人学习与控制 | 状态估计、运动学、规划、反馈控制、模仿学习、强化学习与 Sim-to-Real | 掌握连接各模块的基础，随项目深入 |
-
-VLN 是任务方向，MLLM、VLA、WAM 是不同侧重的模型范式；它们可以相互结合，具体系统按任务选择组成模块。
-
-从零起步的前提下，前六个阶段以重建与生成主线为主，这部分只在遇到时建立概念和论文地图。
-
-## 项目与成果组织
-
-整体采用 **一个 JD 主项目 + 一个具身扩展项目**：主项目围绕场景重建、生成与仿真评测；扩展项目优先考虑语言导航，连接指令、观测、动作、执行反馈与任务评测。具体模型和平台随基础与算力条件确定。
-
-目录按主题组织，结构和保存规则见 [README.md](README.md)。复现用的 notebook 放在 `code-learning/playground/notebooks/`，完整项目放在 [my-projects/](my-projects/)，在实际启动时创建子目录。
-
-## 当前进度与调整方式
-
-- **当前进度**：阶段 0，单元 0.1 到 0.3 已做，正在做单元 0.4。2026-12-02 定下 GenRecon 为目标项目，论文和官方代码已归档。
-- **下一步**：继续单元 0.4；GenRecon 的通读时间由使用者定。
-- **待落实条件**：阶段 4 起需要的云端 NVIDIA 显卡。Claude 在阶段 3 过半时提醒，使用者负责准备。
-
-本文件维护当前有效的总框架。阶段推进时更新进度；遇到目标、时间、算力变化或待读队列有重要更新时，调整相关阶段的内容、顺序或长度，并在下表简记原因。
-
-| 日期 | 调整内容 | 原因 |
-| --- | --- | --- |
-| 2026-11-09 | 建立六个月学习与项目总纲 | 汇总当前目标与阶段安排，作为后续更新入口 |
-| 2026-11-09 | 加入具身闭环主线及 WAM、VLA、VLN、MLLM，调整阶段与项目安排 | 保持 JD 为重点，拓展领域覆盖并区分学习深度 |
-| 2026-11-09 | 建立六阶段 notes/outputs 与跨阶段 projects/ 目录，补充保存规则 | 支持后续按主题积累和按日期回顾 |
-| 2026-11-27 | 目录改为按主题组织（theory、code、basics、infra、project、my-projects），本文件从 `3DLearning/world model learning/README.md` 移到根目录 | 一个概念只写一处，论文笔记与概念笔记互相引用 |
-| 2026-11-27 | 阶段框架改为阶段 0–6，从零起步；具身与多模态方向移到阶段 6 之后 | 先建立编程、深度学习和 3D 基础，再扩展 |
-| 2026-11-27 | 改为以复现经典论文为主线：每阶段"自己重写 + 目标工作"，复现分 A/B/C 三档；基础知识先用公开资源；去掉每周小时数和按周时间表；目标工作不写死，随待读队列更新 | 以工程和项目为导向，在复现中学习；待读队列会持续增加新论文 |
-| 2026-12-02 | 定下 GenRecon 为目标项目：现在通读，阶段 2、3、4 各加一个小模块重写，阶段 4 做 A 档和 B 档，C 档待定 | 使用者选定的复现对象；它建立在 TRELLIS.2 之上，现有阶梯正好是它的前置 |
-
-## 协作与上传约定
-
-- 每次学习结束提交并推送，流程见 README.md。
-- 遵循 [stop-that-shit](https://github.com/lennney/stop-that-shit)：围绕当前明确任务开展工作，按实际需要扩展，完成必要验证后结束。
+- 当前从 [P01 开始](projects/P01-multi-view-reconstruction/TASKS.md)。交付时在对应条目下追加相对链接、结果和局限。跨项目复用同一份实验记录。
+- 新工作先记入[研究索引](research/README.md)，明确能解决哪个问题后再加入项目。已有编号保持稳定。
+- 2026-12-17 · 合并两份学习路线。保留原 34 项资源与 GenRecon，采用六个综合项目和持续科研训练，入职前聚焦通用研发能力。[原 Self Learning 计划](archive/ROADMAP.md) · [原 World Model Learning 清单](archive/world-model-learning.md)

@@ -1,99 +1,33 @@
-# AI 自学
-**日拱一卒，功不唐捐**
+# Self Learning · 三维视觉与世界模型
 
-以复现经典论文和优秀项目为主线，在复现中学习人工智能、深度学习、算法和计算机基础。
-学习目标、复现阶梯和进度见 [ROADMAP.md](ROADMAP.md)，每个阶段具体怎么做见 [EXECUTION.md](EXECUTION.md)。
+从一份陌生的算法仓库开始，学会运行、修改和验证它，再独立实现关键模块。当前方向是高精度三维重建，逐步拓展到空间智能、世界模型和具身智能。
 
-## 一、结构
+**现在从 [P01 · MVSNet 首次推理](projects/P01-multi-view-reconstruction/TASKS.md) 开始。** 在同一张图里展示公开样例的参考图和预测深度，再追踪一个像素是怎样得到深度的。当前处于准备阶段，尚未运行模型。
 
-```text
-self-learning/
-├── README.md              本文件：结构、规则、提交流程
-├── ROADMAP.md             学习总纲：目标、复现阶梯、各阶段主资源、进度与调整记录
-├── EXECUTION.md           计划执行文档：每个阶段按单元写明学什么、看什么资源、做什么实践
-├── units/                 单元文档：每个单元的完整讲解、步骤和记录区，按阶段分文件夹
-├── CLAUDE.md              给 Claude 的工作约定（Claude Code 启动时自动读取）
-├── logs/                  每日学习日志，按月分文件夹，一天一个文件
-├── inbox/                 零散问题、链接、截图，每周清理一次
-├── _templates/            模板：概念笔记、代码笔记、每日日志、复现记录
-├── project-learning/      论文 + 官方代码（自上而下）
-├── theory-learning/       理论知识（数学、网络结构、生成模型、3D 视觉）
-├── code-learning/         代码知识（Python、PyTorch、算法、工具、C++、CUDA）+ playground 动手实验
-├── basics-learning/       计算机基础（组成原理、操作系统、并行与 GPU、编译链接、网络）
-├── infra-learning/        AI 系统与工程（环境、训练工程、性能、部署、集群）
-└── my-projects/           自己的完整项目（启动时再建子目录）
-```
+[项目驱动学习总纲](ROADMAP.md) · [大型仓库接手训练](ROADMAP.md#engineering) · [科研与论文索引](research/README.md) · [按问题查基础](knowledge/README.md)
 
-各大类下的待学清单见各自的 README.md。
+## 从任务找到入口
 
-## 二、五条规则
-
-1. **复现是主线。** 每个阶段先自己重写经典论文，再跑通并追踪一篇目标工作。复现分 A（跑通）、B（重写）、C（对齐论文指标）三档，定义见 ROADMAP.md。
-2. **基础知识先用公开资源。** 每个阶段和每个大类都指定了主资源（见 ROADMAP.md 和各大类 README.md），先学它，不自己从头写教材式笔记。
-3. **一个概念只写一处，笔记只写三样。** 复现时卡住才建笔记（模板见 `_templates/concept-note.md`），只写：卡住的地方、自己的数值例子、它在所复现论文里的作用。论文笔记只写"这篇论文怎么用它"，并指向那篇概念笔记。
-4. **每个概念配一次动手。** 在 `code-learning/playground/notebooks/` 里做一个最小实验，并在笔记里写上 notebook 的文件名。
-5. **每次学习结束都写日志、提交并推送。** 日志模板见 `_templates/daily-log.md`，提交流程见第五节。
-
-## 三、产出放哪，以后怎么查
-
-| 产出 | 位置 | 进 Git |
-|---|---|---|
-| 概念笔记 | `theory-learning/<分类>/`、`basics-learning/<分类>/`、`infra-learning/<分类>/` | 是 |
-| 代码类笔记 | `code-learning/<分类>/` | 是 |
-| 论文精读笔记、复现记录 | `project-learning/<论文名>/notes/` | 是 |
-| 实验和复现的 notebook | `code-learning/playground/notebooks/` | 是 |
-| 自己实现的可复用代码 | `code-learning/playground/src/<项目名>/`，通用部分放 `src/common/` | 是 |
-| 图、训练曲线、结果数字 | `code-learning/playground/outputs/<notebook 名>/` | 是 |
-| 模型权重、数据集 | 同上的 `outputs/` 和 `playground/data/` | 否 |
-| 每日日志 | `logs/YYYY-MM/YYYY-MM-DD.md` | 是 |
-| 单元文档（讲解、步骤、自己的预测和结果记录） | `units/<阶段>/<单元号>-<主题>.md` | 是 |
-
-查阅入口：
-
-- 某一天做了什么：`logs/`。
-- 某个单元当时怎么学的、自己预测了什么：`units/`。
-- 某篇论文读得怎样、复现得怎样：`project-learning/<论文名>/`，其中的复现记录链接到对应的 notebook、代码和产出。
-- 某个概念：四个学习大类，各自的 `README.md` 是清单。
-- 整体进度：`EXECUTION.md` 的勾选框，`ROADMAP.md` 的当前进度和 C 档对齐记录。
-
-## 四、单次学习闭环
-
-```text
-读要复现的论文 → 在 notebook 里动手重写（playground）
-      → 卡在某个概念 → 学对应的主资源 → 写下卡点和数值例子（theory-learning 等）
-      → 回到 notebook 继续，直到跑出结果
-      → 不看代码讲一遍每一步（验收）
-      → 勾掉待学清单里的对应项 → 写当天的日志 → 提交并推送
-```
-
-## 五、日常提交流程
-
-```
-cd ~/self-learning
-git pull                                  # 开工前先拉
-# ... 写笔记 / 改代码 ...
-git status                                # 看看改了啥
-git add -A
-git commit -m "add: 手撕 multi-head attention"
-git push
-```
-
-## 六、哪些内容不进 Git
-
-- **论文 PDF 和官方代码仓库**：体积大，也不是自己的内容。每个论文文件夹里的 `source.md` 记录了论文链接、官方仓库地址和提交号，换设备后按它重新下载。
-- **实验数据和模型权重**：`code-learning/playground/data/` 和 `.pt`、`.pth`、`.ckpt`、`.safetensors` 文件。
-- **环境和缓存**：`.venv`、`__pycache__`、`.DS_Store`。
-
-规则写在 `.gitignore` 里。
-
-## 七、旧资料的位置
-
-2026-11-27 重组前的课程资料作为参考保留，不算已完成的进度：
-
-| 资料 | 位置 |
+| 我现在要做什么 | 工作位置 |
 |---|---|
-| Python 深度学习系列课程第 1–4 章（Python、NumPy、Pandas、Matplotlib） | `code-learning/00-python/python-dl-course/` |
-| 同一课程第 5–6 章（DNN、CNN） | `code-learning/01-pytorch/python-dl-course/` |
-| PyTorch 练习 notebook | `code-learning/01-pytorch/pytorch-practice/` |
-| 鱼书代码 | `code-learning/playground/fish-book/` |
-| 算法课笔记 | `code-learning/02-algorithms/zuo-algorithm/` |
+| 选一个研发问题，查看 6 个综合项目与 34 项研究资源 | [ROADMAP.md](ROADMAP.md) |
+| 接手项目、写 Notebook、开发功能、比较实验结果 | [projects/](projects/) · [P01 工作区](projects/P01-multi-view-reconstruction/README.md) |
+| 查原论文、源码版本、精读记录，筛选新工作 | [research/](research/README.md) · [已整理来源](research/README.md#local) |
+| 卡在数学、编程、几何、硬件或性能问题 | [knowledge/](knowledge/README.md) · [旧课程与练习](resources/README.md) |
+| 做一个可跨项目复用的独立小实验 | [playground/](playground/README.md) |
+| 回顾过程、暂存线索或开始记录实验 | [logs/](logs/) · [inbox/](inbox/) · [复现模板](_templates/repro-record.md) |
+| 查旧学习计划、基础讲义和原有进度 | [archive/](archive/README.md) · [原阶段 0 讲义](archive/units/s0/) |
+
+## 一次研发迭代
+
+1. **确定变化。** 在项目 `TASKS.md` 里选一个可见结果，先保存改动前的输入、输出和运行条件。
+2. **读通一条路径。** 用 Cursor 断点跟踪一个真实样本，沿配置、数据加载、网络和后处理走到输出。遇到难点再打开相关课程或经典论文。
+3. **亲手改一个模块。** 在项目 Notebook 中先预测输出，再验证形状、单位或误差。稳定后移入项目代码，保留一个能发现错误的测试。
+4. **交付结果。** 用相同输入重跑，写清命令、指标变化、失败案例和下一步。项目任务挂结果链接，可迁移的概念只在知识库记一次。
+
+## 如何维护
+
+- **方向与证据分开。** 总纲记录项目关系及阶段成果，项目任务记录实际进度，论文索引记录来源与阅读状态。带日期的日志用于复盘。
+- **按需建文件。** 首先在做的项目中记录问题。出现独立实现、对照实验或跨项目复用需求时，再增加模块和文档。
+- **入职前用公开样例和合成数据。** 重点练习接手、调试、评测和交付。量房、工程测绘、土方量计算等具体业务等入职后再按团队需求开展。
+- **本地与分享。** 论文原件、第三方仓库、项目数据、模型权重与虚拟环境留在本机。旧课程中已有 Git 跟踪的教材和样例权重，公开前单独审阅。按明确指令选择提交或同步的内容。

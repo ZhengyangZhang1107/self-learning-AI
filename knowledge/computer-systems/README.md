@@ -1,6 +1,6 @@
-# basics-learning 计算机基础
+# 计算机系统与硬件基础
 
-这部分按需学习，不必系统通读。遇到下面的问题时再来补对应内容。
+从 [P01 数据加载、P02 渲染或 P05 性能问题](../../ROADMAP.md#engineering) 回查对应主题。
 
 主资源：CMU 15-213，教材《Computer Systems: A Programmer's Perspective》（中文版《深入理解计算机系统》），按下面的问题挑章节读；工具和网络部分看 MIT《The Missing Semester》。找替代资源时查《CS 自学指南》。
 

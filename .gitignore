@@ -16,15 +16,22 @@ venv/
 .idea/
 *.swp
 
-# 论文 PDF 和官方代码不进 Git，来源记录在各论文文件夹的 source.md
-project-learning/**/*.pdf
-project-learning/*/*/
-!project-learning/*/notes/
+# 论文原件与本地检出的第三方代码，保留来源、笔记和索引
+/research/papers/**/*.pdf
+/research/papers/*/*/
+!/research/papers/*/notes/
 
-# 实验数据和模型权重
-code-learning/playground/data/*
-!code-learning/playground/data/.gitkeep
+# 项目数据和权重，实验图表按需保留
+/projects/*/data/
+/projects/*/checkpoints/
+/playground/data/*
+!/playground/data/.gitkeep
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+# 原有课程样本需随课程迁移
+!/resources/pytorch/python-dl-course/chapter5-深度神经网络（DNN）/model.pth
+
+# 本机旧版 Jupyter 内核的路径别名
+/code-learning/playground
