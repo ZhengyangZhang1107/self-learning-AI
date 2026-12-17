@@ -1,6 +1,6 @@
 # Self Learning · World Model Learning 项目驱动学习总纲
 
-[首页](README.md) · [首个任务](projects/P01-multi-view-reconstruction/TASKS.md) · [接手与开发](#engineering) · [持续科研](#research) · [按需补基础](#foundations)
+[首页](README.md) · [接续学习](PROGRESS.md) · [接手与开发](#engineering) · [持续科研](#research) · [按需补基础](#foundations)
 
 **入职前目标**　拿到一份陌生的重建仓库，能独立运行、解释一条数据流、定位错误、增加功能，再用实验判断改动是否值得保留。最终交付一份别人能运行、能评测、能继续修改的小系统。
 
@@ -184,6 +184,6 @@
 
 ## 进度与调整
 
-- 当前从 [P01 开始](projects/P01-multi-view-reconstruction/TASKS.md)。交付时在对应条目下追加相对链接、结果和局限。跨项目复用同一份实验记录。
+- 在[进度页](PROGRESS.md)查看当前停点。交付时在对应条目下链接项目的验收记录，跨项目复用同一份实验结果。
 - 新工作先记入[研究索引](research/README.md)，明确能解决哪个问题后再加入项目。已有编号保持稳定。
 - 2026-12-17 · 合并两份学习路线。保留原 34 项资源与 GenRecon，采用六个综合项目和持续科研训练，入职前聚焦通用研发能力。[原 Self Learning 计划](archive/ROADMAP.md) · [原 World Model Learning 清单](archive/world-model-learning.md)
